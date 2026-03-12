@@ -1,0 +1,1582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio Linear</title>
+    <meta
+      name="description"
+      content="Studio-style editorial portfolio landing page."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Mono:wght@400;700&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --red: #b01414;
+        --red-light: rgba(176, 20, 20, 0.12);
+        --red-60: rgba(176, 20, 20, 0.6);
+        --hairline: 1px solid rgba(176, 20, 20, 0.35);
+        --white: #fff;
+        --cream: #f4efe8;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Space Mono", monospace;
+        background: var(--white);
+        color: var(--red);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* ── HEADER ── */
+      header {
+        position: relative;
+      }
+      .header-inner {
+        max-width: 76rem;
+        margin: 0 auto;
+        padding: 2rem 2rem 3rem;
+      }
+      .header-title-wrap {
+        border: var(--hairline);
+        background: var(--white);
+        padding: 0.75rem 0.5rem 1.25rem;
+      }
+      h1.logo {
+        font-family: "Inter", "DM Serif Display", serif;
+        font-size: clamp(3.7rem, 16vw, 13.5rem);
+        font-weight: 400;
+        line-height: 0.82;
+        letter-spacing: -0.02em;
+        color: var(--red);
+      }
+      h1.logo sup {
+        font-size: 0.16em;
+        vertical-align: top;
+        margin-left: 0.25rem;
+      }
+      .header-nav-wrap {
+        border-top: var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        background: var(--white);
+        padding: 0.75rem 0.5rem;
+      }
+      nav.primary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.5rem;
+      }
+      .nav-link {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: var(--red);
+        padding: 4px;
+        position: relative;
+        transition: opacity 0.2s;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 1px;
+        width: 0;
+        background: var(--red);
+        transition: width 0.2s;
+      }
+      .nav-link:hover::after {
+        width: calc(100% - 8px);
+      }
+
+      .menu-btn {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: var(--red);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 999px;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .menu-btn:hover {
+        background: var(--red);
+        color: var(--white);
+      }
+      .menu-btn-inner {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(176, 20, 20, 0.6);
+        border-radius: 999px;
+        padding: 4px 8px;
+        transition: border-color 0.2s;
+      }
+      .menu-btn:hover .menu-btn-inner {
+        border-color: rgba(255, 255, 255, 0.8);
+      }
+      .pill-icons {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pill {
+        position: relative;
+        height: 14px;
+        width: 20px;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+      }
+      .pill-dot {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 6px;
+        width: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .pill-dot.left {
+        left: 6px;
+      }
+      .pill-dot.right {
+        right: 6px;
+      }
+
+      /* ── CTA STRIP ── */
+      .cta-strip {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: var(--red);
+        z-index: 50;
+      }
+      .cta-strip-inner {
+        position: relative;
+        max-width: 90rem;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        min-height: 56px;
+        padding: 8px 12px;
+      }
+      .cta-btns {
+        margin: 0 auto;
+        width: calc(100% - 2.75rem);
+        overflow-x: auto;
+      }
+      .cta-btns-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-width: max-content;
+      }
+      .cta-btn {
+        font-family: "Space Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.13em;
+        color: var(--white);
+        border: 1px solid var(--white);
+        border-radius: 999px;
+        padding: 0 16px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .cta-btn:hover {
+        background: var(--white);
+        color: var(--red);
+      }
+      .cta-close {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        background: var(--white);
+        border: none;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+      .cta-close-x {
+        position: relative;
+        width: 12px;
+        height: 12px;
+      }
+      .cta-close-x::before,
+      .cta-close-x::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(45deg);
+        width: 12px;
+        height: 1px;
+        background: var(--red);
+      }
+      .cta-close-x::after {
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+
+      /* ── MAIN ── */
+      main {
+        max-width: 76rem;
+        margin: 0 auto;
+        padding: 3rem 2rem 7rem;
+        display: flex;
+        flex-direction: column;
+        gap: 5rem;
+      }
+
+      /* ── HERO CARD ── */
+      .hero-card {
+        display: grid;
+        border: var(--hairline);
+        border-radius: 24px;
+        overflow: hidden;
+        background: var(--white);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .hero-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 24px 50px -28px rgba(176, 20, 20, 0.5);
+      }
+      .hero-info {
+        background: var(--red);
+        color: var(--white);
+        padding: 2.25rem;
+        display: flex;
+        flex-direction: column;
+        min-height: 360px;
+      }
+      .hero-info-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .hero-info h2 {
+        font-family: "Space Mono", monospace;
+        font-size: clamp(1.7rem, 4.2vw, 3.5rem);
+        letter-spacing: 0.08em;
+        font-weight: 700;
+      }
+      .label-sm {
+        font-size: 8px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .tag-pill {
+        display: inline-block;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 8px;
+        letter-spacing: 0.16em;
+      }
+      .tag-pill.dark {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .hero-blurb {
+        font-size: 11px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 32ch;
+        margin-top: 1.25rem;
+      }
+      .hero-cta-wrap {
+        margin-left: auto;
+        width: 100%;
+        max-width: 220px;
+      }
+      .divider-white {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.75);
+        margin-bottom: 8px;
+      }
+      .btn-outline-white {
+        font-family: "Space Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.16em;
+        color: var(--white);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 999px;
+        padding: 4px 12px;
+        display: inline-flex;
+        width: 100%;
+        justify-content: flex-end;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .btn-outline-white:hover {
+        background: var(--white);
+        color: var(--red);
+      }
+      .hero-image {
+        min-height: 280px;
+        background-color: #eae5dd;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .hero-card:hover .hero-image img {
+        transform: scale(1.03);
+      }
+
+      /* ── MARQUEE ── */
+      .marquee-wrap {
+        border: var(--hairline);
+        border-radius: 999px;
+        background: var(--white);
+        padding: 12px 20px;
+        overflow: hidden;
+      }
+      .marquee-track {
+        display: flex;
+        overflow: hidden;
+      }
+      .marquee-text {
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        color: var(--red);
+        animation: marquee 22s linear infinite;
+        padding-right: 3rem;
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ── PROJECTS GRID ── */
+      .section-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+      .section-header h3 {
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        color: var(--red);
+      }
+      .year-label {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: rgba(176, 20, 20, 0.7);
+        display: none;
+      }
+      .projects-grid {
+        display: grid;
+        gap: 1.75rem;
+      }
+      .project-card {
+      }
+      .project-thumb {
+        border: var(--hairline);
+        border-radius: 24px;
+        overflow: hidden;
+        height: 260px;
+      }
+      .project-thumb-img {
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.5s;
+      }
+      .project-card:hover .project-thumb-img {
+        transform: scale(1.03);
+      }
+      .project-meta {
+        border: var(--hairline);
+        background: var(--white);
+        padding: 1rem;
+        border-top: none;
+      }
+      .project-meta-divider {
+        border-top: var(--hairline);
+        margin: 0 -1rem 0.75rem;
+      }
+      .project-meta-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .project-name {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        color: var(--red);
+      }
+      .project-cat {
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        color: rgba(176, 20, 20, 0.9);
+        margin-top: 0.75rem;
+      }
+      .view-link {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        color: var(--red);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        position: relative;
+      }
+      .view-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        height: 1px;
+        width: 0;
+        background: var(--red);
+        transition: width 0.2s;
+      }
+      .view-link:hover::after,
+      .project-card:hover .view-link::after {
+        width: 100%;
+      }
+      .view-link svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .project-desc {
+        font-size: 12px;
+        line-height: 1.6;
+        color: rgba(176, 20, 20, 0.9);
+        max-width: 44ch;
+        margin-top: 0.5rem;
+      }
+
+      /* ── FEATURE CARD (YUMMI KARMA) ── */
+      .feature-section {
+        position: relative;
+        padding-bottom: 2rem;
+      }
+      .feature-card {
+        display: grid;
+        border: var(--hairline);
+        border-radius: 24px;
+        overflow: hidden;
+        background: var(--white);
+      }
+      .feature-visual {
+        min-height: 300px;
+        position: relative;
+        background: linear-gradient(
+          140deg,
+          #f4efe8 0%,
+          #ece4da 46%,
+          #d5cbbd 100%
+        );
+      }
+      .feature-blob-1 {
+        position: absolute;
+        left: 15%;
+        top: 18%;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.8);
+        filter: blur(4px);
+      }
+      .feature-blob-2 {
+        position: absolute;
+        right: 17%;
+        top: 28%;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.65);
+        filter: blur(4px);
+      }
+      .feature-phone {
+        position: absolute;
+        bottom: 10%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 55%;
+        height: 42%;
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: linear-gradient(180deg, #fff 0%, #f0e7dd 100%);
+        box-shadow: 0 20px 45px -20px rgba(30, 20, 12, 0.5);
+      }
+      .feature-notch {
+        position: absolute;
+        bottom: 19%;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 20px;
+        width: 36%;
+        border-radius: 999px;
+        border: 1px solid rgba(211, 195, 175, 0.7);
+        background: rgba(239, 228, 214, 0.8);
+      }
+      .feature-info {
+        background: var(--red);
+        color: var(--white);
+        padding: 2.25rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 300px;
+      }
+      .feature-info h3 {
+        font-family: "Space Mono", monospace;
+        font-size: clamp(1.7rem, 4.1vw, 3.4rem);
+        letter-spacing: 0.08em;
+      }
+      .feature-blurb {
+        font-size: 11px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 30ch;
+        margin-top: 1.25rem;
+      }
+      .feature-cta-row {
+        max-width: 220px;
+      }
+      .view-more-row {
+        position: absolute;
+        bottom: -2px;
+        right: 4px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--red);
+      }
+      .view-more-link {
+        font-size: 9px;
+        letter-spacing: 0.15em;
+        position: relative;
+      }
+      .view-more-link::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        height: 1px;
+        width: 0;
+        background: var(--red);
+        transition: width 0.2s;
+      }
+      .view-more-link:hover::after {
+        width: 100%;
+      }
+
+      /* ── AS SEEN IN ── */
+      .press-section {
+        border: var(--hairline);
+      }
+      .press-header {
+        border-bottom: 1px solid rgba(176, 20, 20, 0.65);
+        background: var(--red);
+        padding: 12px 16px;
+        text-align: center;
+      }
+      .press-header p {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: var(--white);
+      }
+      .press-logos {
+        border-bottom: 1px solid rgba(176, 20, 20, 0.65);
+        background: var(--white);
+        padding: 24px;
+      }
+      .press-logos-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px 28px;
+      }
+      .press-name {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--red);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        margin-top: 4rem;
+        border-top: var(--hairline);
+        background: var(--white);
+        color: var(--red);
+      }
+      .footer-grid {
+        display: grid;
+      }
+      .footer-col {
+        border-bottom: 1px solid rgba(176, 20, 20, 0.65);
+        padding: 2rem 1.5rem;
+      }
+      .footer-logo-script {
+        font-family: "Dancing Script", cursive;
+        font-size: 3.75rem;
+        line-height: 1;
+        font-weight: 700;
+      }
+      .footer-tagline {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        margin-top: 1.25rem;
+      }
+      .footer-email {
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      .footer-chat-btn {
+        font-family: "Space Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        color: var(--white);
+        background: var(--red);
+        border: 1px solid var(--red);
+        border-radius: 999px;
+        padding: 8px 16px;
+        cursor: pointer;
+        margin-top: 1.5rem;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .footer-chat-btn:hover {
+        background: var(--white);
+        color: var(--red);
+      }
+      .footer-svg {
+        margin-top: 1.75rem;
+        width: 100%;
+        max-width: 220px;
+      }
+
+      /* Game widget */
+      .game-label {
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        color: var(--red);
+      }
+      .game-arena {
+        margin-top: 12px;
+        border: var(--hairline);
+        position: relative;
+        height: 128px;
+        overflow: hidden;
+        background: #fff8f7;
+        padding: 8px;
+        cursor: pointer;
+        outline: none;
+      }
+      .game-score {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        font-size: 8px;
+        letter-spacing: 0.12em;
+      }
+      .game-ground {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: rgba(176, 20, 20, 0.55);
+      }
+      .dino {
+        position: absolute;
+        bottom: 20px;
+        left: 24px;
+        width: 20px;
+        height: 20px;
+        border: 1px solid var(--red);
+        background: var(--white);
+        display: grid;
+        place-items: center;
+        font-size: 9px;
+        color: var(--red);
+        z-index: 2;
+        transition: none;
+      }
+      .obstacle {
+        position: absolute;
+        bottom: 20px;
+        width: 12px;
+        border: 1px solid var(--red);
+        background: rgba(176, 20, 20, 0.85);
+      }
+
+      /* Music widget */
+      .music-card-wrap {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .music-art {
+        width: 64px;
+        height: 64px;
+        flex-shrink: 0;
+        background: linear-gradient(
+          140deg,
+          #f4efe8 0%,
+          #ead9cc 55%,
+          var(--red) 55%,
+          var(--red) 100%
+        );
+        border: var(--hairline);
+      }
+      .music-player {
+        flex: 1;
+        background: var(--red);
+        color: var(--white);
+        padding: 12px;
+        border-radius: 2px;
+      }
+      .music-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .play-btn {
+        width: 24px;
+        height: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        background: none;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        transition: background 0.2s;
+      }
+      .play-btn:hover {
+        background: var(--white);
+      }
+      .play-btn:hover .play-icon {
+        border-left-color: var(--red);
+      }
+      .play-icon {
+        width: 0;
+        height: 0;
+        border-top: 4px solid transparent;
+        border-bottom: 4px solid transparent;
+        border-left: 7px solid var(--white);
+        margin-left: 2px;
+      }
+      .track-name {
+        font-size: 8px;
+        letter-spacing: 0.12em;
+      }
+      .progress-bg {
+        margin-top: 12px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.45);
+      }
+      .progress-bar {
+        height: 1px;
+        width: 33%;
+        background: var(--white);
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 1.25rem;
+      }
+      .badge {
+        font-size: 8px;
+        letter-spacing: 0.13em;
+        border: 1px solid var(--red);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+
+      /* Footer checker */
+      .footer-checker {
+        height: 64px;
+        background-image: repeating-conic-gradient(
+          rgba(176, 20, 20, 0.15) 0% 25%,
+          transparent 0% 50%
+        );
+        background-size: 16px 16px;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (min-width: 768px) {
+        main {
+          padding: 4rem 2rem 7rem;
+        }
+        .header-inner {
+          padding: 3rem 2rem;
+        }
+        .hero-card {
+          grid-template-columns: 42fr 58fr;
+        }
+        .hero-info {
+          order: 1;
+          min-height: 520px;
+        }
+        .hero-image {
+          order: 2;
+          min-height: 520px;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .project-thumb {
+          height: 310px;
+        }
+        .year-label {
+          display: block;
+        }
+        .feature-card {
+          grid-template-columns: 56fr 44fr;
+        }
+        .feature-visual {
+          min-height: 500px;
+        }
+        .feature-info {
+          min-height: 500px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+        .footer-col {
+          border-bottom: none;
+          border-right: 1px solid rgba(176, 20, 20, 0.65);
+        }
+        .footer-col:last-child {
+          border-right: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <div class="header-title-wrap">
+          <h1 class="logo">STUDIO LINEAR<sup>®</sup></h1>
+        </div>
+        <div class="header-nav-wrap">
+          <nav class="primary" aria-label="Primary">
+            <a href="#" class="nav-link">WORK</a>
+            <a href="#" class="nav-link">ABOUT</a>
+            <a href="#" class="nav-link">LATELY</a>
+            <a href="#" class="nav-link">CONTACT</a>
+          </nav>
+          <button class="menu-btn" aria-label="Open menu">
+            <span class="menu-btn-inner">
+              MENU
+              <span class="pill-icons" aria-hidden="true">
+                <span class="pill"><span class="pill-dot left"></span></span>
+                <span class="pill"><span class="pill-dot right"></span></span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CTA STRIP -->
+    <aside class="cta-strip" id="ctaStrip" aria-label="Call to action strip">
+      <div class="cta-strip-inner">
+        <div class="cta-btns">
+          <div class="cta-btns-row">
+            <a href="#" class="cta-btn">DISCOVER OUR SERVICES</a>
+            <a href="#" class="cta-btn">LEARN ABOUT OUR PROCESS</a>
+            <a href="#" class="cta-btn">VIEW CASE STUDIES</a>
+          </div>
+        </div>
+        <button
+          class="cta-close"
+          aria-label="Close"
+          onclick="document.getElementById('ctaStrip').style.display = 'none'"
+        >
+          <span class="cta-close-x"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+      <!-- HERO FEATURED CARD -->
+      <section class="hero-card">
+        <div class="hero-info">
+          <div class="hero-info-body">
+            <h2>HOUSEPLANT</h2>
+            <p
+              class="label-sm"
+              style="margin-top: 1.5rem; color: rgba(255, 255, 255, 0.9)"
+            >
+              GRAPHIC DESIGN, SOCIAL MEDIA, STRATEGY
+            </p>
+            <p class="tag-pill" style="margin-top: 1.25rem">INDUSTRY</p>
+            <p
+              class="label-sm"
+              style="margin-top: 1rem; color: rgba(255, 255, 255, 0.95)"
+            >
+              CANNABIS / CPG / LIFESTYLE
+            </p>
+            <p class="hero-blurb">
+              Placeholder summary line for the featured project. Swap this with
+              your real short case intro.
+            </p>
+          </div>
+          <div class="hero-cta-wrap">
+            <div class="divider-white"></div>
+            <a href="#" class="btn-outline-white">VIEW PROJECT &gt;</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://picsum.photos/id/1011/1200/900"
+            alt="Featured houseplant project visual"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <section class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <p class="marquee-text">
+            STUDIO LINEAR BUILDING BRAND WORLDS ACROSS WEB MOTION EDITORIAL
+            PACKAGING CAMPAIGNS SYSTEMS &nbsp;•&nbsp; STUDIO LINEAR BUILDING
+            BRAND WORLDS ACROSS WEB MOTION EDITORIAL PACKAGING CAMPAIGNS SYSTEMS
+            &nbsp;•&nbsp; STUDIO LINEAR BUILDING BRAND WORLDS ACROSS WEB MOTION
+            EDITORIAL PACKAGING CAMPAIGNS SYSTEMS &nbsp;•&nbsp;
+          </p>
+        </div>
+      </section>
+
+      <!-- SELECTED PROJECTS -->
+      <section>
+        <div class="section-header">
+          <h3>Selected Projects</h3>
+          <p class="year-label">2022 - 2026</p>
+        </div>
+        <div class="projects-grid">
+          <!-- Card 1 -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <div
+                class="project-thumb-img"
+                style="
+                  background-image:
+                    linear-gradient(
+                      145deg,
+                      rgba(22, 22, 23, 0.78),
+                      rgba(208, 18, 18, 0.28)
+                    ),
+                    url(https://picsum.photos/id/1025/900/700);
+                "
+                role="img"
+                aria-label="HOUSEPLANT preview"
+              ></div>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-divider"></div>
+              <div class="project-meta-row">
+                <div>
+                  <p class="project-name">HOUSEPLANT</p>
+                  <p
+                    class="tag-pill dark"
+                    style="margin-top: 8px; display: inline-block"
+                  >
+                    INDUSTRY
+                  </p>
+                  <p class="project-cat">CANNABIS / CPG / LIFESTYLE</p>
+                </div>
+                <a
+                  href="#"
+                  class="view-link"
+                  aria-label="View HOUSEPLANT project"
+                >
+                  VIEW PROJECT
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 16L16 4"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M7 4H16V13"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <div
+                class="project-meta-divider"
+                style="margin-top: 0.75rem"
+              ></div>
+              <p class="project-desc">
+                A flexible digital launch kit built for weekly campaigns and
+                social storytelling.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <div
+                class="project-thumb-img"
+                style="
+                  background-image:
+                    linear-gradient(
+                      145deg,
+                      rgba(22, 22, 23, 0.78),
+                      rgba(208, 18, 18, 0.28)
+                    ),
+                    url(https://picsum.photos/id/1035/900/700);
+                "
+                role="img"
+                aria-label="MIRROR CAFE preview"
+              ></div>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-divider"></div>
+              <div class="project-meta-row">
+                <div>
+                  <p class="project-name">MIRROR CAFE</p>
+                  <p
+                    class="tag-pill dark"
+                    style="margin-top: 8px; display: inline-block"
+                  >
+                    INDUSTRY
+                  </p>
+                  <p class="project-cat">HOSPITALITY / RETAIL / FOOD</p>
+                </div>
+                <a
+                  href="#"
+                  class="view-link"
+                  aria-label="View MIRROR CAFE project"
+                >
+                  VIEW PROJECT
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 16L16 4"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M7 4H16V13"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <div
+                class="project-meta-divider"
+                style="margin-top: 0.75rem"
+              ></div>
+              <p class="project-desc">
+                Visual direction and menu hierarchy designed to support
+                high-traffic locations.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <div
+                class="project-thumb-img"
+                style="
+                  background-image:
+                    linear-gradient(
+                      145deg,
+                      rgba(22, 22, 23, 0.78),
+                      rgba(208, 18, 18, 0.28)
+                    ),
+                    url(https://picsum.photos/id/1043/900/700);
+                "
+                role="img"
+                aria-label="FELT STUDIO preview"
+              ></div>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-divider"></div>
+              <div class="project-meta-row">
+                <div>
+                  <p class="project-name">FELT STUDIO</p>
+                  <p
+                    class="tag-pill dark"
+                    style="margin-top: 8px; display: inline-block"
+                  >
+                    INDUSTRY
+                  </p>
+                  <p class="project-cat">TECH / STARTUP / B2B</p>
+                </div>
+                <a
+                  href="#"
+                  class="view-link"
+                  aria-label="View FELT STUDIO project"
+                >
+                  VIEW PROJECT
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 16L16 4"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M7 4H16V13"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <div
+                class="project-meta-divider"
+                style="margin-top: 0.75rem"
+              ></div>
+              <p class="project-desc">
+                A bold identity system balancing product clarity with a sharp
+                editorial voice.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <div
+                class="project-thumb-img"
+                style="
+                  background-image:
+                    linear-gradient(
+                      145deg,
+                      rgba(22, 22, 23, 0.78),
+                      rgba(208, 18, 18, 0.28)
+                    ),
+                    url(https://picsum.photos/id/1050/900/700);
+                "
+                role="img"
+                aria-label="NOVA GOODS preview"
+              ></div>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-divider"></div>
+              <div class="project-meta-row">
+                <div>
+                  <p class="project-name">NOVA GOODS</p>
+                  <p
+                    class="tag-pill dark"
+                    style="margin-top: 8px; display: inline-block"
+                  >
+                    INDUSTRY
+                  </p>
+                  <p class="project-cat">CPG / BEAUTY / LIFESTYLE</p>
+                </div>
+                <a
+                  href="#"
+                  class="view-link"
+                  aria-label="View NOVA GOODS project"
+                >
+                  VIEW PROJECT
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 16L16 4"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M7 4H16V13"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <div
+                class="project-meta-divider"
+                style="margin-top: 0.75rem"
+              ></div>
+              <p class="project-desc">
+                Packaging and digital assets aligned into one campaign-ready
+                visual language.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FEATURE: YUMMI KARMA -->
+      <section>
+        <div class="feature-section">
+          <div class="feature-card">
+            <div class="feature-visual">
+              <div class="feature-blob-1"></div>
+              <div class="feature-blob-2"></div>
+              <div class="feature-phone"></div>
+              <div class="feature-notch"></div>
+            </div>
+            <div class="feature-info">
+              <div>
+                <h3>YUMMI KARMA</h3>
+                <p
+                  class="label-sm"
+                  style="
+                    margin-top: 1.25rem;
+                    color: rgba(255, 255, 255, 0.9);
+                    max-width: 38ch;
+                  "
+                >
+                  GRAPHIC DESIGN, SOCIAL MEDIA, STRATEGY, ART DIRECTION, CONTENT
+                  SYSTEMS
+                </p>
+                <p class="tag-pill" style="margin-top: 1.25rem">INDUSTRY</p>
+                <p
+                  class="label-sm"
+                  style="margin-top: 1rem; color: rgba(255, 255, 255, 0.95)"
+                >
+                  CANNABIS / CPG / LIFESTYLE
+                </p>
+                <p class="feature-blurb">
+                  Built to launch quickly across channels.<br />Designed to stay
+                  recognizable at scale.
+                </p>
+              </div>
+              <div class="feature-cta-row">
+                <div class="divider-white"></div>
+                <a
+                  href="#"
+                  class="btn-outline-white"
+                  aria-label="View Yummi Karma project"
+                  >VIEW PROJECT &gt;</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="view-more-row">
+            <a href="#" class="view-more-link">( VIEW MORE WORK -----&gt; )</a>
+            <span class="pill-icons" aria-hidden="true">
+              <span class="pill"><span class="pill-dot left"></span></span>
+              <span class="pill"><span class="pill-dot right"></span></span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- AS SEEN IN -->
+      <section>
+        <div class="press-section">
+          <div class="press-header"><p>AS SEEN IN</p></div>
+          <div class="press-logos">
+            <div class="press-logos-inner">
+              <p class="press-name">Trendhunter</p>
+              <p class="press-name">Urban Outfitters</p>
+              <p class="press-name">Vanity Fair</p>
+              <p class="press-name">ADCANN</p>
+              <p class="press-name">Adobe Live</p>
+              <p class="press-name">awwwards.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col">
+          <p class="footer-logo-script">Studio Linear</p>
+          <p class="footer-tagline">INDEPENDENT CREATIVE AGENCY</p>
+          <p class="footer-email">hello@studiolinear.test</p>
+          <button class="footer-chat-btn">LET'S CHAT!</button>
+          <svg
+            viewBox="0 0 220 70"
+            class="footer-svg"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Decorative icon"
+          >
+            <circle
+              cx="35"
+              cy="35"
+              r="20"
+              stroke="currentColor"
+              stroke-width="1.3"
+            />
+            <circle cx="35" cy="35" r="6" fill="currentColor" />
+            <ellipse
+              cx="142"
+              cy="35"
+              rx="50"
+              ry="20"
+              stroke="currentColor"
+              stroke-width="1.3"
+            />
+            <path d="M92 35H192" stroke="currentColor" stroke-width="1.3" />
+            <circle cx="142" cy="35" r="7" fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- Col 2: Dino Game -->
+        <div class="footer-col">
+          <div
+            style="
+              border: var(--hairline);
+              background: var(--white);
+              padding: 12px;
+            "
+          >
+            <p class="game-label">
+              Click the Dino &amp; press "Space" to start the game.
+            </p>
+            <div
+              class="game-arena"
+              id="gameArena"
+              tabindex="0"
+              role="application"
+              aria-label="Mini dino runner game"
+            >
+              <div class="game-score">
+                SCORE <span id="scoreDisplay">0</span>
+              </div>
+              <div class="game-ground"></div>
+              <div class="dino" id="dino">D</div>
+              <div
+                class="obstacle"
+                id="obstacle"
+                style="right: 280px; height: 22px"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 3: Music + Badges -->
+        <div class="footer-col">
+          <div class="music-card-wrap">
+            <div class="music-art"></div>
+            <div class="music-player">
+              <div class="music-row">
+                <button
+                  class="play-btn"
+                  aria-label="Play track"
+                  onclick="
+                    this.querySelector('.play-icon').style.marginLeft =
+                      this.querySelector('.play-icon').style.marginLeft ===
+                      '0px'
+                        ? '2px'
+                        : '0px'
+                  "
+                >
+                  <span class="play-icon"></span>
+                </button>
+                <p class="track-name">END OF SUMMER - TAME IMPALA</p>
+              </div>
+              <div class="progress-bg"><div class="progress-bar"></div></div>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge">WOMEN OWNED</span>
+            <span class="badge">1% FOR THE PLANET</span>
+            <span class="badge">B-CORP READY</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-checker"></div>
+    </footer>
+
+    <script>
+      // ── DINO GAME ──
+      const arena = document.getElementById("gameArena");
+      const dino = document.getElementById("dino");
+      const obstacle = document.getElementById("obstacle");
+      const scoreDisplay = document.getElementById("scoreDisplay");
+
+      let gameRunning = false;
+      let score = 0;
+      let dinoBottom = 20;
+      let isJumping = false;
+      let obstacleX = 280;
+      let raf;
+      let speed = 3;
+
+      function jump() {
+        if (isJumping) return;
+        isJumping = true;
+        let up = 0;
+        const jumpInterval = setInterval(() => {
+          if (up < 55) {
+            dinoBottom += 5;
+            up += 5;
+          } else {
+            clearInterval(jumpInterval);
+            const fallInterval = setInterval(() => {
+              if (dinoBottom > 20) {
+                dinoBottom -= 5;
+              } else {
+                dinoBottom = 20;
+                isJumping = false;
+                clearInterval(fallInterval);
+              }
+              dino.style.bottom = dinoBottom + "px";
+            }, 20);
+          }
+          dino.style.bottom = dinoBottom + "px";
+        }, 20);
+      }
+
+      function startGame() {
+        if (gameRunning) return;
+        gameRunning = true;
+        score = 0;
+        obstacleX = 280;
+        speed = 3;
+        loop();
+      }
+
+      function loop() {
+        obstacleX -= speed;
+        if (obstacleX < -20) {
+          obstacleX = 280 + Math.random() * 100;
+          score++;
+          scoreDisplay.textContent = score;
+          if (score % 5 === 0) speed += 0.3;
+        }
+        obstacle.style.right = "auto";
+        obstacle.style.left = obstacleX + "px";
+
+        // collision
+        const dinoRect = dino.getBoundingClientRect();
+        const obsRect = obstacle.getBoundingClientRect();
+        if (
+          dinoRect.right > obsRect.left + 4 &&
+          dinoRect.left < obsRect.right - 4 &&
+          dinoRect.bottom > obsRect.top + 4
+        ) {
+          gameRunning = false;
+          cancelAnimationFrame(raf);
+          scoreDisplay.textContent = score + " — GAME OVER";
+          return;
+        }
+        raf = requestAnimationFrame(loop);
+      }
+
+      arena.addEventListener("click", () => {
+        startGame();
+        jump();
+      });
+      arena.addEventListener("keydown", (e) => {
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (!gameRunning) startGame();
+          else jump();
+        }
+      });
+    </script>
+  </body>
+</html>
